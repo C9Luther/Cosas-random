@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Yosi 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Open+Sans&family=Poppins&display=swap" rel="stylesheet">
+    <style>
+        section{
+            text-align: center;
+            padding: 25px;
+            border: solid transparent;
+            border-radius: 30px;
+            display: none;
+            background: url("data:image/svg+xml;utf8,<svg width='100%' height='100%' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' fill='%23fceff5'/><g fill='%23f8b7c8' fill-opacity='0.4'><circle cx='80' cy='120' r='10'/><circle cx='200' cy='250' r='12'/><circle cx='350' cy='180' r='9'/><circle cx='500' cy='300' r='14'/><circle cx='650' cy='150' r='11'/><circle cx='800' cy='220' r='13'/></g><g fill='%23ff7cae' fill-opacity='0.3'><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(100 100) scale(1.5)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(250 200)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(400 120) scale(1.2)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(600 250)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(750 180) scale(1.4)'/></g></svg>")  no-repeat;
+            
+        }
+        #primero{
+            display: block;
+        }
+        h1{
+            font-weight: 500;
+            color: #9c5c74ff;
+            font-family:'Dancing Script', cursive;
+        }
+        h2{
+            font-family: 'Open Sans', sans-serif;
+            color: #965c73ff;
+            font-weight: 400;
+        }
+        p{
+            color: #965c73ff;
+            font-family: 'Open Sans', sans-serif;
+        }
+        button{
+            font-weight: 600;
+            border: solid transparent;
+            border-radius: 10px;
+            padding: 4px;
+            font-size: medium;
+            color: #78425cff;
+            background-color: #fac3c9ff;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body{
+            padding: 50px;
+            display: flex;
+            position: relative;
+            justify-content: center;  /* Centra horizontalmente */
+            align-items: center;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><defs><linearGradient id='grad' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23e1c2ed'/><stop offset='100%' stop-color='%23e6c5ed'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23grad)'/><g fill='%23ff88b3' fill-opacity='0.4'><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(50 90) scale(1.2)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(180 200) scale(0.9)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(300 140) scale(1)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(520 260) scale(1.1)'/><path d='M10 10 Q 15 0, 20 10 Q 25 20, 10 30 Q -5 20, 0 10 Z' transform='translate(700 160) scale(1)'/></g><g fill='%23ffffff' fill-opacity='0.4'><circle cx='40' cy='60' r='2'/><circle cx='130' cy='300' r='1.5'/><circle cx='250' cy='180' r='2'/><circle cx='420' cy='100' r='1.6'/><circle cx='600' cy='240' r='2'/><circle cx='760' cy='80' r='1.5'/><circle cx='880' cy='320' r='1.8'/></g></svg>") no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        .animate{
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            animation: growShrink 1.8s ease-in-out infinite;
+            display: none;
+            transform-origin: center;
+            top: 50%;
+        }
+        .botones{
+            display: flex;
+            justify-content: center;  /* Centra horizontalmente */
+            align-items: center;
+            column-gap: 25px;
+        }
+        .btn-acept:hover{
+            background-color: #82e8b5ff;
+            border: solid transparent;
+            border-radius: 10px;
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+        .btn-denieg:hover{
+            background-color: rgb(232, 145, 130);
+            border: solid transparent;
+            border-radius: 10px;
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+        span{
+            font-weight: bold !important;
+        }
+        @keyframes growShrink {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.5);
+            }
+        }
+    </style>
+    <script>
+        const sectionsIds =["primero","segundo","tercero","cuarto","quinto","sexto","septimo"]; 
+        var sectionSiguiente = 0;
+        function continuar(e){
+            activarAnimacion()
+            const sections = Array.from(document.getElementsByTagName("section"));
+            sectionSiguiente = sectionSiguiente + 1;
+            sections.forEach(section =>  {
+                if(section.id != sectionsIds[sectionSiguiente]){
+                    section.style.display = 'none';
+                }else{
+                    section.style.display = 'block';
+                }
+            });
+            scrollToTop();
+        }
+        function activarAnimacion() {
+            const corazon = document.getElementById("corazon")
+            corazon.style.display = 'block'
+            setTimeout(()=>{corazon.style.display = 'none'},2000)
+        
+        }
+        function animacionNo(e){
+            const maxX = window.innerWidth - e.offsetWidth;
+            const maxY = window.innerHeight - e.offsetHeight;
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            e.style.position = "absolute"
+            e.style.left = newX + "px";
+            e.style.top = newY + "px";
+        }
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+        });
+    }
+    </script>
+</head>
+<body>
+    <section id="primero">
+        <h1>💙 Bienvenida 💙</h1>
+        <div>
+            <h2>Esta no es solo una web… es un pedacito de lo que quiero decirte por tu pumpeaños. 🌹💙</h2>
+            <button onclick="continuar(this)">comenzar 💙</button>
+        </div>
+    </section>
+    <section id="segundo">
+        <h1>💙 Sobre ti 💙</h1>
+        <div>
+            <p>Eres una persona increíblemente valiente 💪, con un corazón lleno de fuerza y sueños 🌟. Siempre estás dispuesta a luchar por lo que quieres, a seguir adelante incluso cuando todo parece difícil, y eso… eso es algo que admiro muchísimo 💖. No sabes cuánto te respeto por esa determinación que tienes, a pesar de que digas que no quieres seguir, mejor te gustaria irte lo sigues haciendo y es porque de verdad quieres ser alguien pagandote tu carrera tu misma es algo muy increible. .</p>
+            <p>Sé que a veces sientes que no eres una buena persona 😔, pero yo veo algo muy diferente. Dentro de ti hay un corazón hermoso 💙, uno que fue herido 💔, sí, pero que sigue amando, cuidando y brillando con una luz única ✨. Las decisiones que tomaste en ciertos momentos no definen quién eres. Fueron solo eso: momentos. Pero tú eres mucho más que eso 🌈.</p>
+            <p>Desde que te fui conociendo, me di cuenta de que eres la mejor persona que podría haber encontrado 💫. Y sé que tú probablemente me dirás que no eres “la mejor”, pero no se trata de perfección. Nadie lo es. Se trata de lo que transmites, de lo que haces sentir… y tú me haces sentir algo que nunca antes había sentido 🥰.</p>
+            <p>Para mí, eres perfecta siendo exactamente quien eres 🌹. Puede que a veces no lo veas, puede que dudes de ti misma, pero yo no dudo ni un segundo. Acepto cada parte de ti 💗. Puede que aveces te estreses rapidamente, pero aun asi se que buscas la calmas y te pones a hacer las cosas bien, dices que eres fea, pero para mi eres la mujer mas hermosa 💙 .</p>
+            <p>Se que eres una grosera xd, pero es tu forma de ser y no la cambies por nadie, aveces eres fria es verdad, pero me encanta (todo un enfermo xd) </p>
+            <button onclick="continuar(this)">Seguir leyendo 💙</button>
+        </div>
+    </section>
+    <section id="tercero">
+        <h1> Nuestros momentos </h1>
+        <div>
+            <P></P>
+            <P>Cada momento que pasamos juntos me hace dar cuenta la increible mujer que eres, me da gusto tener una amistad tan bonita contigo se que no soy el mejor pero a nada xd y por supuesto te quiero y admiro demasiado  </P>
+            <P>Todas esas charlas largas de noche cuando nos ponemos a caminar, es verdad que no hablo mucho y como dices soy aburrido lose mejor que nadie, pero intento llevarte la conversacion porque a mi me gusta de verdad conversar contigo, el simple hecho de estar contigo al menos un momento es suficiente, me gusta cada vez que nos ponemos a jugar a pesar de que los dos somos competitivos xd obviamente te gano yo jiji.</P>
+            <P>Todas las risas que me sacas es tu forma de ser y lo que te caracteriza por eso el hecho de que aveces te quedes callada se nota rapido que te sucedio algo o tienes algo.</P>
+            <P>Sé que a veces puedo ser un poco pesado, pero es porque quiero estar a tu lado, que sepas que nunca estás sola, que siempre estaré ahí para ti 🫂. Simplemente quiero ser tu apoyo ujum.</P>
+            <button onclick="continuar(this)">Seguir leyendo 💙</button>
+        </div>
+    </section>
+    <section id="cuarto">
+        <h1> Obviamente </h1>
+        <div>
+            <p> FELIZ PUMPEAÑOS MI CHIQUITA LINDA TE AMO 💙 </p>
+            <button onclick="continuar(this)">Seguir leyendo 💙</button>
+        </div>
+    </section>
+    <section id="quinto">
+        <h1> Aqui viene lo del cumple </h1>
+        <div>
+            <p> Espero que la pases genial este dia, porque es tu dia ya que hace 21 añitos nacio una mujer que cambiaria mi vida PARA BIEN (se que diras que no xd), el primer cumpleaños tuyo que pasare a tu lado y espero que sean muchos más, obviamente felicitaciones mi actual wawita de 21 añitos 🤞🏼💙 </p>
+            <p> Ah y piensa mas en lo que tu quieras y en ti porfavorcito 🙏🏼 </p>
+            <button onclick="continuar(this)">Finalizar Carta 💙</button>
+        </div>
+    </section>
+    <section id="sexto">
+        <h1> Una ultima cosita </h1>
+        <p> ¿Quieres desbloquear el siguiente nivel de nuestra historia? </p>
+        <div class="botones">
+            <button class="btn-acept" onclick="continuar(this)">Sí 💙</button>
+            <button class="btn-denieg" onclick="animacionNo(this)">No 🥺</button>
+        </div>
+    </section>
+    <section id="septimo">
+        <h1> Es broma o si quieres no es broma jiji </h1>
+        <p> Ah y obviamente gracias por todo lo que me das chikis 💙 </p>
+    </section>
+    <div class="animate" id="corazon">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 470 430" width="470" height="430" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;" id="Heart"><defs><clipPath id="__lottie_element_12385"><rect width="470" height="430" x="0" y="0"/></clipPath><clipPath id="__lottie_element_12393"><path d="M0,0 L470,0 L470,430 L0,430z"/></clipPath></defs><g clip-path="url(#__lottie_element_12385)"><g clip-path="url(#__lottie_element_12393)" transform="matrix(1.5499999523162842,0,0,1.5499999523162842,-129.25,-125.25)" opacity="1" style="display: block;"><g transform="matrix(1,0,0,1,231.94000244140625,223.68099975585938)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(0, 0, 255)" fill-opacity="1" d=" M128.5,-55.5 C127.5719985961914,-71.74099731445312 115.5770034790039,-85.76599884033203 105.99500274658203,-93.177001953125 C93.05999755859375,-103.18099975585938 81.79299926757812,-107.16400146484375 72.31500244140625,-107.35299682617188 C34.266998291015625,-108.11100006103516 1,-67 1,-67 C1,-67 -19.408000946044922,-89.51599884033203 -44.229000091552734,-100.625 C-59.00899887084961,-107.23999786376953 -78.35299682617188,-105.31099700927734 -92.88500213623047,-96.6729965209961 C-110,-86.5 -121,-75 -121,-45 C-121,-28.069000244140625 -115.44000244140625,-12.682000160217285 -101.06500244140625,3.009000062942505 C-91.71399688720703,13.21500015258789 -78.94000244140625,27.819000244140625 -69.24099731445312,36.5890007019043 C-52.21900177001953,51.98099899291992 -34.73500061035156,66.20099639892578 -20.64299964904785,76.13999938964844 C-5.64300012588501,86.71900177001953 5,93 5,93 C5,93 15.878000259399414,86.63999938964844 31.033000946044922,75.63500213623047 C43.404998779296875,66.6510009765625 59.62699890136719,52.071998596191406 74.1050033569336,37.83100128173828 C86.53800201416016,25.601999282836914 98.51300048828125,11.819000244140625 108.98600006103516,-2.046999931335449 C123.05999755859375,-20.680999755859375 129.61900329589844,-35.92300033569336 128.5,-55.5z"/><path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="4" stroke="rgb(0,0,2)" stroke-opacity="1" stroke-width="19" d=" M128.5,-55.5 C127.5719985961914,-71.74099731445312 115.5770034790039,-85.76599884033203 105.99500274658203,-93.177001953125 C93.05999755859375,-103.18099975585938 81.79299926757812,-107.16400146484375 72.31500244140625,-107.35299682617188 C34.266998291015625,-108.11100006103516 1,-67 1,-67 C1,-67 -19.408000946044922,-89.51599884033203 -44.229000091552734,-100.625 C-59.00899887084961,-107.23999786376953 -78.35299682617188,-105.31099700927734 -92.88500213623047,-96.6729965209961 C-110,-86.5 -121,-75 -121,-45 C-121,-28.069000244140625 -115.44000244140625,-12.682000160217285 -101.06500244140625,3.009000062942505 C-91.71399688720703,13.21500015258789 -78.94000244140625,27.819000244140625 -69.24099731445312,36.5890007019043 C-52.21900177001953,51.98099899291992 -34.73500061035156,66.20099639892578 -20.64299964904785,76.13999938964844 C-5.64300012588501,86.71900177001953 5,93 5,93 C5,93 15.878000259399414,86.63999938964844 31.033000946044922,75.63500213623047 C43.404998779296875,66.6510009765625 59.62699890136719,52.071998596191406 74.1050033569336,37.83100128173828 C86.53800201416016,25.601999282836914 98.51300048828125,11.819000244140625 108.98600006103516,-2.046999931335449 C123.05999755859375,-20.680999755859375 129.61900329589844,-35.92300033569336 128.5,-55.5z"/></g></g></g></g></svg>
+    </div>
+</body>
+</html>
